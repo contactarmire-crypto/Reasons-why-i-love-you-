@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reasons Why I Love You ❤️</title>
+  <style>
+    /* --- CSS Styles --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fef3c7 100%);
+      color: #1e293b;
+      padding: 2.5rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: #be123c;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    button {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: #be123c;
+      transform: translateY(-2px);
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: #be123c;
+      border: 1.5px solid #fecdd3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    button.secondary:hover {
+      background: #fff1f2;
+    }
+
+    .counter {
+      font-size: 0.88rem;
+      color: #881337;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* 3D Flip Card Setup */
+    .card {
+      height: 190px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(190, 18, 60, 0.09);
+    }
+
+    .card-front {
+      background: #ffffff;
+      border: 2px solid #ffe4e6;
+    }
+
+    .card-front .number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f43f5e;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-front .icon {
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-front .hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #ffffff;
+      transform: rotateY(180deg);
+      line-height: 1.5;
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    /* Completion Message */
+    .final-banner {
+      display: none;
+      margin-top: 2rem;
+      max-width: 560px;
+      background: #ffffff;
+      border: 2px solid #fda4af;
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.15);
+      animation: popIn 0.4s ease;
+    }
+
+    .final-banner h2 {
+      color: #be123c;
+      margin-bottom: 0.4rem;
+      font-size: 1.35rem;
+    }
+
+    .final-banner p {
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Reasons Why I Love You ❤️</h1>
+    <p class="subtitle">Tap any card to flip it over and read a little note just for you.</p>
+    <div class="controls">
+      <button id="random-btn">Pick a Random Card ✨</button>
+      <button class="secondary" id="reset-btn">Flip All Back</button>
+    </div>
+    <div class="counter" id="counter">0 of 12 opened</div>
+  </header>
+
+  <main class="grid" id="card-grid"></main>
+
+  <section class="final-banner" id="final-banner">
+    <h2>You opened every single one! 🎉</h2>
+    <p>And honestly, 12 cards isn’t even close to enough. Thank you for being my favorite person every single day.</p>
+  </section>
+
+  <script>
+    // --- JavaScript Logic ---
+
+    // EDIT YOUR REASONS HERE! Add or remove as many as you want.
+    const reasons = [
+      { icon: "😊", text: "your smile." },
+      { icon: "👀", text: "your eyelashes." },
+      { icon: "🍌", text: "Your Dickie." },
+      { icon: "🎧", text: "How deeply you care about the little things I mention in passing." },
+      { icon: "❤️", text: "Even the most ordinary, quiet days feel special just because you're there." },
+      { icon: "💪", text: "How hard you work and the dedication you put into everything you do." },
+      { icon: "🤗", text: "Your hugs—they literally fix everything after a long day." },
+      { icon: "😘", text: "cuddles." },
+      { icon: "🌟", text: "The way you always believe in me and cheer me on, even when I doubt myself." },
+      { icon: "💬", text: "That I can talk to you about anything—from silly random thoughts to big life dreams." },
+      { icon: "💦", text: "Every Sex we had." },
+      { icon: "❤️", text: "Simply because you are you—my best friend, my partner, my puchku jaan,and my home." }
+    ];
+
+    const grid = document.getElementById("card-grid");
+    const counter = document.getElementById("counter");
+    const finalBanner = document.getElementById("final-banner");
+    const randomBtn = document.getElementById("random-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function updateCounter() {
+      const opened = document.querySelectorAll(".card.flipped").length;
+      counter.textContent = `${opened} of ${reasons.length} opened`;
+      // Show the final banner only when ALL cards are flipped
+      finalBanner.style.display = opened === reasons.length ? "block" : "none";
+    }
+
+    // Build all cards automatically from the data above
+    reasons.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="number">Reason #${index + 1}</div>
+            <div class="icon">${item.icon}</div>
+            <div class="hint">Tap to reveal</div>
+          </div>
+          <div class="card-back">
+            <p>${item.text}</p>
+          </div>
+        </div>
+      `;
+
+      // Add click interaction to flip the card
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+        updateCounter();
+      });
+
+      grid.appendChild(card);
+    });
+
+    // Flip a random unopened card
+    randomBtn.addEventListener("click", () => {
+      const unopened = Array.from(document.querySelectorAll(".card:not(.flipped)"));
+      if (unopened.length === 0) return; // Do nothing if all are opened
+      const pick = unopened[Math.floor(Math.random() * unopened.length)];
+      pick.classList.add("flipped");
+      pick.scrollIntoView({ behavior: "smooth", block: "center" });
+      updateCounter();
+    });
+
+    // Reset all cards to face down
+    resetBtn.addEventListener("click", () => {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("flipped"));
+      updateCounter();
+    });
+  </script>
+</body>
+</html>
